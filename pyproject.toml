@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jp2latin"
+description = "日本語（ひらがな）の読みに近い響きのラテン語を探す CLI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "fujiwara", email = "fujiwara@abtc.or.jp" }]
+keywords = ["latin", "japanese", "phonetic", "cli"]
+dynamic = ["version"]
+
+[project.scripts]
+jp2latin = "jp2latin.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "jp2latin.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+jp2latin = ["data/*.tsv"]
